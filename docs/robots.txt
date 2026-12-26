@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://codebyjj.github.io/kavel-lyric-birthday-studio-kit/sitemap.xml

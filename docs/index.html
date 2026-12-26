@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Kavel LRC-to-SRT &amp; Occasion Video Storyboard Workbench</title>
+  <meta name="description" content="Kavel is a free AI video generator and AI image generator — 4K clips with sound, and images you can run without an account or a card. Free browser LRC-to-SRT converter and beat-synced video storyboard generator." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://codebyjj.github.io/kavel-lyric-birthday-studio-kit/" />
+  <style>
+    :root { --bg:#101218; --card:#181c25; --border:#2b3242; --text:#eef2f8; --muted:#9aa5b8; --accent:#a78bfa; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:ui-sans-serif,system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+    main { max-width:960px; margin:0 auto; padding:32px 20px 64px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:20px; margin:16px 0; }
+    textarea, input { width:100%; background:#0c0e13; color:var(--text); border:1px solid var(--border); border-radius:8px; padding:10px; font:inherit; }
+    button { background:var(--accent); color:#0c0e13; font-weight:700; border:0; border-radius:8px; padding:10px 16px; cursor:pointer; margin-top:10px; }
+    pre { background:#090b10; border:1px solid var(--border); border-radius:8px; padding:14px; overflow:auto; font-size:0.85rem; }
+    a { color:var(--accent); }
+    .two { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+    @media (max-width:720px) { .two { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Kavel LRC-to-SRT &amp; Beat-Synced Storyboard Studio</h1>
+  <p>Kavel is a free AI video generator and AI image generator — 4K clips with sound, and images you can run without an account or a card. Paste synced `.lrc` lyrics below to convert straight into `.srt` subtitles and shot-by-shot visual cues ready for <a href="https://www.kavel.ai/">Kavel</a>.</p>
+
+  <section class="card">
+    <h2>Interactive LRC Converter &amp; Scene Planner</h2>
+    <label for="theme">Visual Theme</label>
+    <input id="theme" value="Warm golden birthday celebration with sparklers and cinematic bokeh" />
+    <label for="lrc" style="display:block;margin-top:10px;">Timestamped LRC Input</label>
+    <textarea id="lrc" rows="6">[00:00.00]Happy birthday Maya, raise the toast
+[00:04.20]Golden confetti lights up the room
+[00:08.50]Every single smile caught in slow motion
+[00:13.00]Here is to twenty-five and bright skies ahead</textarea>
+    <button id="runBtn">Convert to SRT &amp; Storyboard</button>
+    <div class="two" style="margin-top:16px;">
+      <div><h3>Generated SRT Captions</h3><pre id="srtOut"></pre></div>
+      <div><h3>Beat-Synced Scene Prompts</h3><pre id="sceneOut"></pre></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Render Your Finished Clip on Kavel</h2>
+    <p>Drop your audio or photo straight into <a href="https://www.kavel.ai/">Kavel</a> to render 4K clips with synchronized sound, or connect your agent directly to <a href="https://www.kavel.ai/api/mcp">https://www.kavel.ai/api/mcp</a>.</p>
+    <ul>
+      <li>Home Studio: <a href="https://www.kavel.ai/">Kavel</a></li>
+      <li>Birthday Video Templates: <a href="https://www.kavel.ai/video/ai-birthday-video-generator">https://www.kavel.ai/video/ai-birthday-video-generator</a></li>
+      <li>Lyric Video Generator: <a href="https://www.kavel.ai/video/lyric-video-generator">https://www.kavel.ai/video/lyric-video-generator</a></li>
+      <li>Animate Photos: <a href="https://www.kavel.ai/video/animate-photos">https://www.kavel.ai/video/animate-photos</a></li>
+      <li>Remote MCP Server: <a href="https://www.kavel.ai/api/mcp">https://www.kavel.ai/api/mcp</a></li>
+      <li>llms.txt Reference: <a href="https://www.kavel.ai/llms.txt">https://www.kavel.ai/llms.txt</a></li>
+      <li>Source Repository: <a href="https://github.com/CodeByJJ/kavel-lyric-birthday-studio-kit">https://github.com/CodeByJJ/kavel-lyric-birthday-studio-kit</a></li>
+      <li>2026 Video Matrix: <a href="https://codebyjj.github.io/best-ai-video-generators-2026/">https://codebyjj.github.io/best-ai-video-generators-2026/</a></li>
+    </ul>
+  </section>
+</main>
+<script>
+function fmt(s) {
+  const ms = Math.round(s * 1000);
+  const h = String(Math.floor(ms / 3600000)).padStart(2, '0');
+  const m = String(Math.floor((ms % 3600000) / 60000)).padStart(2, '0');
+  const sc = String(Math.floor((ms % 60000) / 1000)).padStart(2, '0');
+  const r = String(ms % 1000).padStart(3, '0');
+  return `${h}:${m}:${sc},${r}`;
+}
+function run() {
+  const theme = document.getElementById('theme').value.trim();
+  const lines = document.getElementById('lrc').value.split(/\r?\n/);
+  const cues = [];
+  for (const ln of lines) {
+    const m = ln.trim().match(/\[(\d{1,2}):(\d{2})(?:\.(\d{1,3}))?\](.*)/);
+    if (!m) continue;
+    const t = Number(m[1])*60 + Number(m[2]) + (m[3] ? Number(m[3].padEnd(3,'0'))/1000 : 0);
+    if (m[4].trim()) cues.push({ start: t, text: m[4].trim() });
+  }
+  cues.sort((a,b) => a.start - b.start);
+  const srt = cues.map((c, i) => `${i+1}\n${fmt(c.start)} --> ${fmt(i+1<cues.length ? cues[i+1].start : c.start+4)}\n${c.text}`).join('\n\n');
+  const scenes = cues.map((c, i) => ({
+    scene: i + 1,
+    durationSec: Math.max(2, Math.min(10, Math.round((i+1<cues.length ? cues[i+1].start : c.start+4) - c.start))),
+    lyric: c.text,
+    prompt: `${theme}; visual cue synced to "${c.text}"`
+  }));
+  document.getElementById('srtOut').textContent = srt;
+  document.getElementById('sceneOut').textContent = JSON.stringify(scenes, null, 2);
+}
+document.getElementById('runBtn').addEventListener('click', run);
+run();
+</script>
+</body>
+</html>

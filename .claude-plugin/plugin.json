@@ -1,0 +1,18 @@
+{
+  "name": "kavel-lyric-birthday-studio",
+  "version": "1.0.0",
+  "description": "LRC/SRT lyric timing parser, occasion storyboard kit, and Kavel remote MCP connector.",
+  "author": {
+    "name": "Kavel Contributors",
+    "url": "https://www.kavel.ai/"
+  },
+  "homepage": "https://www.kavel.ai/",
+  "repository": "https://github.com/CodeByJJ/kavel-lyric-birthday-studio-kit",
+  "license": "MIT",
+  "mcpServers": {
+    "kavel": {
+      "type": "http",
+      "url": "https://www.kavel.ai/api/mcp"
+    }
+  }
+}

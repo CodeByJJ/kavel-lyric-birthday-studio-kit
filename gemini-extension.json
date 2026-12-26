@@ -1,0 +1,10 @@
+{
+  "name": "kavel-lyric-birthday-studio",
+  "version": "1.0.0",
+  "description": "LRC/SRT storyboard kit and Kavel Streamable HTTP MCP connector for Gemini CLI.",
+  "mcpServers": {
+    "kavel": {
+      "httpUrl": "https://www.kavel.ai/api/mcp"
+    }
+  }
+}

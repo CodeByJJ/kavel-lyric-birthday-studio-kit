@@ -1,0 +1,27 @@
+{
+  "name": "kavel-lyric-birthday-studio-kit",
+  "version": "1.0.0",
+  "description": "Zero-dependency LRC/SRT lyric beat-timing parser, occasion video storyboard generator, Python/JS SDK, and Agent Skill for Kavel.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "kavel-storyboard": "./bin/storyboard.mjs"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "homepage": "https://www.kavel.ai/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/CodeByJJ/kavel-lyric-birthday-studio-kit.git"
+  },
+  "keywords": [
+    "lrc",
+    "srt",
+    "storyboard",
+    "mcp",
+    "python-sdk",
+    "agent-skill",
+    "kavel"
+  ]
+}
